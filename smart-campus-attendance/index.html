@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Campus Attendance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>SmartCampus</h2>
+        <p class="subtitle">Attendance System</p>
+
+        <nav>
+            <a href="#dashboard" class="active">Dashboard</a>
+            <a href="#students">Students</a>
+            <a href="#attendance">Attendance</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>College Management</p>
+            <small>Smart Attendance v1.0</small>
+        </div>
+    </div>
+
+    <main class="main-content">
+
+        <header>
+            <div>
+                <h1>Attendance Dashboard</h1>
+                <p>Manage and monitor student attendance</p>
+            </div>
+            <div class="date-box" id="todayDate"></div>
+        </header>
+
+        <section id="dashboard">
+            <div class="stats">
+                <div class="stat-card">
+                    <p>Total Students</p>
+                    <h2 id="totalStudents">0</h2>
+                </div>
+
+                <div class="stat-card present-card">
+                    <p>Present Today</p>
+                    <h2 id="presentCount">0</h2>
+                </div>
+
+                <div class="stat-card absent-card">
+                    <p>Absent Today</p>
+                    <h2 id="absentCount">0</h2>
+                </div>
+
+                <div class="stat-card percentage-card">
+                    <p>Attendance Rate</p>
+                    <h2 id="attendanceRate">0%</h2>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel" id="students">
+            <div class="section-heading">
+                <div>
+                    <h2>Student Management</h2>
+                    <p>Add and manage student records</p>
+                </div>
+            </div>
+
+            <form id="studentForm">
+                <input type="text" id="studentName"
+                    placeholder="Student Name" required>
+
+                <input type="text" id="studentUSN"
+                    placeholder="USN" required>
+
+                <input type="text" id="department"
+                    placeholder="Department" required>
+
+                <input type="number" id="semester"
+                    placeholder="Semester" min="1" max="8" required>
+
+                <button type="submit">+ Add Student</button>
+            </form>
+        </section>
+
+        <section class="panel" id="attendance">
+            <div class="section-heading">
+                <div>
+                    <h2>Attendance Records</h2>
+                    <p>Mark and monitor daily attendance</p>
+                </div>
+            </div>
+
+            <div class="table-controls">
+                <input type="text" id="searchInput"
+                    placeholder="Search by name or USN">
+
+                <input type="date" id="attendanceDate">
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>USN</th>
+                            <th>Department</th>
+                            <th>Semester</th>
+                            <th>Attendance</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentTable">
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="empty-message" id="emptyMessage">
+                No students added yet. Add students to get started.
+            </p>
+        </section>
+
+        <footer>
+            <p>Smart Campus Attendance Management System</p>
+            <small>Developed using HTML, CSS and JavaScript</small>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
